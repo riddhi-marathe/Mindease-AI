@@ -13,22 +13,48 @@ def create_app():
 
     app = Flask(
         __name__,
+        instance_path=os.path.join(project_root, "instance"),
         instance_relative_config=True,
         template_folder=templates_path,
         static_folder=static_path,
         static_url_path="/static",
     )
 
-    # Ensure the instance folder exists and use an absolute DB path if needed.
-    os.makedirs(app.instance_path, exist_ok=True)
+    # SQLite is convenient for local development. Vercel's deployment filesystem
+    # is read-only, so its temporary database is placed under /tmp unless a
+    # persistent DATABASE_URL is configured.
     database_url = os.getenv("DATABASE_URL")
     if not database_url:
-        database_url = f"sqlite:///{os.path.join(app.instance_path, 'mindease.db')}"
+        if os.getenv("VERCEL") == "1":
+            database_url = "sqlite:////tmp/mindease.db"
+        else:
+            os.makedirs(app.instance_path, exist_ok=True)
+            database_url = f"sqlite:///{os.path.join(app.instance_path, 'mindease.db')}"
+
+    # Render and other providers may supply the legacy postgres:// scheme.
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace(
+            "postgres://", "postgresql+psycopg://", 1
+        )
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://", "postgresql+psycopg://", 1
+        )
+
+    secret_key = os.getenv("SECRET_KEY")
+    if not secret_key and os.getenv("VERCEL") == "1":
+        raise RuntimeError(
+            "SECRET_KEY must be configured in the Vercel project environment."
+        )
 
     # Configuration
-    app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-key")
+    app.config["SECRET_KEY"] = secret_key or "dev-key"
     app.config["SQLALCHEMY_DATABASE_URI"] = database_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = os.getenv("VERCEL") == "1"
 
     # Initialize Extensions
     db.init_app(app)
