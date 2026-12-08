@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MindEase - Your AI Health Companion</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+g2of7njXOe6hMkYrjjk7gG0a2Ix3+Qiu9P4MnQzU=" crossorigin="" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
     <meta name="description" content="MindEase - Premium AI-powered health companion for personalized wellness insights, symptom analysis, and mental health support.">
+</head>
 </head>
 <body>
     <!-- Navigation -->
@@ -123,15 +124,29 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="container">
-            <div class="hero-content fade-up">
-                <h1>Hospital-grade AI for smarter health decisions</h1>
-                <p>Premium medical AI guidance for symptom assessment, wellness tracking, and mental health support—all backed by a professional healthcare-ready look and feel.</p>
-                <div class="hero-buttons">
-                    <button class="primary-btn" onclick="window.location.href='/login'">Get Started Free</button>
-                    <button class="secondary-btn" onclick="scrollToSection('features')">Learn More</button>
+            <div class="hero-grid">
+                <div class="hero-content fade-up">
+                    <h1 class="hero-title">Hospital-grade AI for smarter health decisions</h1>
+                    <p class="hero-subtitle fade-in-text">Premium medical AI guidance for symptom assessment, wellness tracking, and mental health support—all backed by a professional healthcare-ready look and feel.</p>
+                    <div class="hero-buttons">
+                        <button class="primary-btn hover-lift" onclick="window.location.href='/login'">Get Started Free</button>
+                        <button class="secondary-btn hover-lift" onclick="scrollToSection('features')">Learn More</button>
+                    </div>
                 </div>
-                <div class="hero-media">
-                    <img src="{{ url_for('static', filename='images/medical-building.svg') }}" alt="Medical building illustration" class="hero-illustration">
+                <div class="hero-image fade-up" style="animation-delay: 0.2s">
+                    <div class="hero-image-placeholder">
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="floating-image">
+                            <defs>
+                                <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#7ECBA3;stop-opacity:0.1" />
+                                    <stop offset="100%" style="stop-color:#A8D8F0;stop-opacity:0.1" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="200" cy="200" r="180" fill="url(#heroGrad)" stroke="#7ECBA3" stroke-width="2" opacity="0.3"/>
+                                <circle cx="0" cy="0" r="90" fill="none" stroke="#7ECBA3" stroke-width="1" opacity="0.2" class="pulse-circle"/>
+                            </g>
+                        </svg>
+                    </div>
                 </div>
             </div>
         </div>
@@ -140,9 +155,20 @@
     <!-- Features Section -->
     <section id="features" class="section">
         <div class="container">
-            <h2 class="section-title fade-up">Powerful Features</h2>
-            <div class="features-grid">
-                <div class="feature-card fade-up">
+            <h2 class="section-title fade-up">
+                <span class="title-accent">Powerful</span> Features
+            </h2>
+            <div class="features-container fade-up">
+                <div class="swipe-cards" id="featuresSwipe">
+                <div class="feature-card swipe-card">
+                    <div class="feature-image">
+                        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#E8F4F8" rx="16"/>
+                            <circle cx="150" cy="60" r="30" fill="#7ECBA3" opacity="0.3"/>
+                            <path d="M150 30 L160 60 L150 90 L140 60 Z" fill="#7ECBA3" opacity="0.8"/>
+                            <text x="150" y="140" font-size="14" text-anchor="middle" fill="#2D4A3A" font-weight="600">Symptom Analysis</text>
+                        </svg>
+                    </div>
                     <div class="feature-icon">
                         <svg fill="currentColor" viewBox="0 0 24 24" width="36" height="36">
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -151,7 +177,16 @@
                     <h3>Symptom Analysis</h3>
                     <p>AI-powered symptom checker provides instant, accurate health insights using advanced medical knowledge bases.</p>
                 </div>
-                <div class="feature-card fade-up" style="animation-delay: 0.2s">
+
+                <div class="feature-card swipe-card">
+                    <div class="feature-image">
+                        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#FFF5E6" rx="16"/>
+                            <path d="M150 40 Q130 60 130 90 Q130 130 150 150 Q170 130 170 90 Q170 60 150 40" fill="#A8D8F0" opacity="0.3"/>
+                            <path d="M150 50 Q135 70 135 90 Q135 125 150 140 Q165 125 165 90 Q165 70 150 50" fill="#A8D8F0" opacity="0.8"/>
+                            <text x="150" y="170" font-size="14" text-anchor="middle" fill="#2D4A3A" font-weight="600">Wellness Tracking</text>
+                        </svg>
+                    </div>
                     <div class="feature-icon">
                         <svg fill="currentColor" viewBox="0 0 24 24" width="36" height="36">
                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -160,7 +195,17 @@
                     <h3>Wellness Tracking</h3>
                     <p>Comprehensive health monitoring with personalized wellness plans and progress tracking over time.</p>
                 </div>
-                <div class="feature-card fade-up" style="animation-delay: 0.4s">
+
+                <div class="feature-card swipe-card">
+                    <div class="feature-image">
+                        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#F0F5FF" rx="16"/>
+                            <circle cx="150" cy="80" r="35" fill="none" stroke="#7ECBA3" stroke-width="3" opacity="0.4"/>
+                            <circle cx="150" cy="80" r="25" fill="#7ECBA3" opacity="0.3"/>
+                            <text x="150" y="85" font-size="40" text-anchor="middle" fill="#7ECBA3" opacity="0.7">⚡</text>
+                            <text x="150" y="160" font-size="14" text-anchor="middle" fill="#2D4A3A" font-weight="600">Mental Health</text>
+                        </svg>
+                    </div>
                     <div class="feature-icon">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="36" height="36">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
@@ -169,7 +214,17 @@
                     <h3>Mental Health</h3>
                     <p>24/7 AI mental health support, mood tracking, and personalized coping strategies for emotional well-being.</p>
                 </div>
-                <div class="feature-card fade-up" style="animation-delay: 0.6s">
+
+                <div class="feature-card swipe-card">
+                    <div class="feature-image">
+                        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#E8F8F0" rx="16"/>
+                            <circle cx="150" cy="80" r="40" fill="none" stroke="#7ECBA3" stroke-width="2" opacity="0.4"/>
+                            <circle cx="150" cy="80" r="30" fill="#7ECBA3" opacity="0.2"/>
+                            <path d="M130 80 L170 80 M150 60 L150 100" stroke="#7ECBA3" stroke-width="3" opacity="0.8" stroke-linecap="round"/>
+                            <text x="150" y="160" font-size="14" text-anchor="middle" fill="#2D4A3A" font-weight="600">Health Screening</text>
+                        </svg>
+                    </div>
                     <div class="feature-icon">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="36" height="36">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -178,7 +233,17 @@
                     <h3>Health Screening</h3>
                     <p>Comprehensive screening tools for early detection and preventive health assessments.</p>
                 </div>
-                <div class="feature-card fade-up" style="animation-delay: 0.8s">
+
+                <div class="feature-card swipe-card">
+                    <div class="feature-image">
+                        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#FFF8E8" rx="16"/>
+                            <circle cx="150" cy="70" r="25" fill="#A8D8F0" opacity="0.3"/>
+                            <path d="M150 45 L150 95 M125 70 L175 70" stroke="#A8D8F0" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+                            <text x="150" y="140" font-size="16" text-anchor="middle" fill="#7ECBA3" font-weight="600">💬</text>
+                            <text x="150" y="165" font-size="14" text-anchor="middle" fill="#2D4A3A" font-weight="600">AI Chat</text>
+                        </svg>
+                    </div>
                     <div class="feature-icon">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="36" height="36">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
@@ -187,14 +252,29 @@
                     <h3>AI Chat</h3>
                     <p>Instant AI conversations for quick health advice, questions, and personalized recommendations.</p>
                 </div>
-                <div class="feature-card fade-up" style="animation-delay: 1s">
+
+                <div class="feature-card swipe-card">
+                    <div class="feature-image">
+                        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="300" height="200" fill="#E8F0F8" rx="16"/>
+                            <rect x="90" y="50" width="20" height="90" fill="#7ECBA3" opacity="0.4"/>
+                            <rect x="125" y="40" width="20" height="100" fill="#7ECBA3" opacity="0.6"/>
+                            <rect x="160" y="30" width="20" height="110" fill="#7ECBA3" opacity="0.8"/>
+                            <text x="150" y="160" font-size="14" text-anchor="middle" fill="#2D4A3A" font-weight="600">Health Tracker</text>
+                        </svg>
+                    </div>
                     <div class="feature-icon">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="36" height="36">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
                     </div>
-                    <h3>Tracker</h3>
+                    <h3>Health Tracker</h3>
                     <p>Advanced health metrics tracking with insightful analytics and trend visualizations.</p>
+                </div>
+                </div>
+                <div class="swipe-nav">
+                    <button class="swipe-prev" id="featuresPrev">❮</button>
+                    <button class="swipe-next" id="featuresNext">❯</button>
                 </div>
             </div>
         </div>
@@ -593,6 +673,7 @@
             initHospitalMap();
         });
     </script>
+    <script src="{{ url_for('static', filename='js/swipe-cards.js') }}"></script>
 </body>
 </html>
 

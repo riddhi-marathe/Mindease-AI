@@ -1,6 +1,6 @@
 /* MindEase Landing Page - Premium SaaS Styles */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
 * {
   margin: 0;
@@ -59,7 +59,7 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 700;
 }
 
@@ -143,16 +143,21 @@ h1, h2, h3 {
   min-height: 100vh;
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
 .hero-content {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
+  align-items: flex-start;
+  text-align: left;
 }
 
-.hero h1 {
+.hero-title {
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 800;
   line-height: 1.1;
@@ -163,18 +168,75 @@ h1, h2, h3 {
   background-clip: text;
 }
 
+.title-word {
+  display: inline-block;
+  margin-right: 0.5rem;
+  animation: slideInUp 0.8s ease-out forwards;
+}
+
+.title-word:nth-child(1) { animation-delay: 0s; }
+.title-word:nth-child(2) { animation-delay: 0.1s; }
+.title-word:nth-child(3) { animation-delay: 0.2s; }
+
 .hero p {
   font-size: 1.5rem;
   color: var(--text-secondary);
   margin-bottom: 3rem;
   max-width: 600px;
+  font-family: 'Inter', sans-serif;
+}
+
+.hero-image {
+  position: relative;
+  height: 400px;
+}
+
+.hero-image-placeholder {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-image {
+  width: 100%;
+  height: 100%;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.pulse-circle {
+  animation: pulse-expand 2s ease-out infinite;
+}
+
+@keyframes pulse-expand {
+  0% {
+    r: 70;
+    opacity: 1;
+  }
+  100% {
+    r: 120;
+    opacity: 0;
+  }
 }
 
 .hero-buttons {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  justify-content: center;
+}
+
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
 }
 
 .hero-media {
@@ -238,27 +300,49 @@ h1, h2, h3 {
   text-align: center;
   margin-bottom: 4rem;
   line-height: 1.1;
+  font-family: 'Playfair Display', serif;
 }
 
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+.title-accent {
+  background: linear-gradient(135deg, var(--primary), #7C3AED);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.features-container {
+  position: relative;
+}
+
+.swipe-cards {
+  display: flex;
   gap: 2rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 2rem 0;
+  scrollbar-width: none;
 }
 
-.feature-card {
+.swipe-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.feature-card.swipe-card {
+  flex: 0 0 380px;
   background: var(--white);
   backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
-  padding: 3.5rem 2.5rem;
+  padding: 2.5rem;
   text-align: center;
   transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.feature-card::before {
+.feature-card.swipe-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -270,13 +354,26 @@ h1, h2, h3 {
   transition: transform 0.4s ease;
 }
 
-.feature-card:hover {
-  transform: translateY(-12px);
+.feature-card.swipe-card:hover {
+  transform: translateY(-12px) scale(1.02);
   box-shadow: var(--shadow-xl);
 }
 
-.feature-card:hover::before {
+.feature-card.swipe-card:hover::before {
   transform: scaleX(1);
+}
+
+.feature-image {
+  width: 100%;
+  height: 150px;
+  margin: 0 0 1.5rem 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.feature-image svg {
+  width: 100%;
+  height: 100%;
 }
 
 .feature-icon {
@@ -290,17 +387,61 @@ h1, h2, h3 {
   border-radius: 20px;
   color: white;
   font-size: 2rem;
+  box-shadow: 0 4px 12px rgba(126, 203, 163, 0.2);
 }
 
 .feature-card h3 {
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .feature-card p {
   color: var(--text-secondary);
   line-height: 1.7;
+  font-family: 'Inter', sans-serif;
+  flex-grow: 1;
+}
+
+.swipe-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.swipe-prev, .swipe-next {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.swipe-prev:hover, .swipe-next:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.swipe-prev:disabled, .swipe-next:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.swipe-prev:disabled:hover, .swipe-next:disabled:hover {
+  transform: scale(1);
+  background: transparent;
+  color: var(--primary);
 }
 
 /* Testimonials */
@@ -440,20 +581,82 @@ h1, h2, h3 {
   }
 }
 
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(126, 203, 163, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(126, 203, 163, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
 .fade-up {
   animation: fadeUp 0.8s ease-out forwards;
+}
+
+.fade-in-text {
+  animation: fadeInText 0.8s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.animated-word {
+  animation: slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
   .hero {
     padding: 100px 0 80px;
+  }
+  
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-content {
+    align-items: center;
     text-align: center;
   }
   
   .about-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
+  }
+
+  .feature-card.swipe-card {
+    flex: 0 0 320px;
   }
 }
 
@@ -481,6 +684,11 @@ h1, h2, h3 {
   .hero-buttons {
     flex-direction: column;
     align-items: center;
+    width: 100%;
+  }
+
+  .hero-image {
+    height: 300px;
   }
   
   .primary-btn, .secondary-btn {
@@ -492,9 +700,27 @@ h1, h2, h3 {
     font-size: 2.5rem;
   }
   
-  .features-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .feature-card.swipe-card {
+    flex: 0 0 280px;
+    padding: 1.5rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .feature-card p {
+    font-size: 0.95rem;
+  }
+
+  .swipe-nav {
+    gap: 0.5rem;
+  }
+
+  .swipe-prev, .swipe-next {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
   }
 }
 
@@ -506,11 +732,86 @@ h1, h2, h3 {
   .section {
     padding: 60px 0;
   }
+
+  .feature-card.swipe-card {
+    flex: 0 0 100%;
+    max-width: none;
+  }
+
+  .title-word {
+    display: block;
+    margin-right: 0;
+  }
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0);
+  animation: ripple-effect 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Button positioning for ripple */
+.primary-btn,
+.secondary-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Loading animations */
+@keyframes heartPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+/* Link hover effects */
+a {
+  transition: all 0.3s ease;
+}
+
+/* Text selection styling */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--primary);
+  color: white;
 }
 
 ::-webkit-scrollbar-track {
