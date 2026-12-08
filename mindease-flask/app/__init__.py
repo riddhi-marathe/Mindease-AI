@@ -1,9 +1,13 @@
+import logging
+import os
+import secrets
+
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_cors import CORS
-import os
 
 db = SQLAlchemy()
+logger = logging.getLogger(__name__)
 
 
 def create_app():
@@ -42,13 +46,19 @@ def create_app():
         )
 
     secret_key = os.getenv("SECRET_KEY")
-    if not secret_key and os.getenv("VERCEL") == "1":
-        raise RuntimeError(
-            "SECRET_KEY must be configured in the Vercel project environment."
-        )
+    if not secret_key:
+        # Do not let a missing optional deployment setting take down every
+        # route at cold start. Configure SECRET_KEY in production to keep
+        # sessions valid across serverless instances and restarts.
+        secret_key = secrets.token_hex(32)
+        if os.getenv("VERCEL") == "1":
+            logger.warning(
+                "SECRET_KEY is not configured; sessions will not persist across "
+                "Vercel function instances. Set SECRET_KEY in the project settings."
+            )
 
     # Configuration
-    app.config["SECRET_KEY"] = secret_key or "dev-key"
+    app.config["SECRET_KEY"] = secret_key
     app.config["SQLALCHEMY_DATABASE_URI"] = database_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
