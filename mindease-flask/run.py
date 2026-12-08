@@ -5,16 +5,21 @@ MindEase Flask Application Entry Point
 
 import os
 import sys
-from dotenv import load_dotenv
 
 # Ensure the project root is on sys.path when run from outside the project folder.
 project_root = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, project_root)
 
-from app import create_app, db
+# Load local .env files when python-dotenv is installed. Production platforms
+# inject environment variables directly and must not depend on this package.
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    pass
+else:
+    load_dotenv()
 
-# Load environment variables
-load_dotenv()
+from app import create_app, db
 
 # Create Flask app
 app = create_app()
@@ -34,7 +39,6 @@ def before_request():
 
 @app.after_request
 def after_request(response):
-    """After request hook"""
     response.headers["X-UA-Compatible"] = "IE=edge"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
